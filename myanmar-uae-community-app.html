@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Myanmar Community UAE — Official Process Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ruby: #C0392B;
+  --ruby-light: #E74C3C;
+  --gold: #D4A847;
+  --gold-light: #F0C96A;
+  --cream: #FDF8F0;
+  --ink: #1A1208;
+  --ink2: #2D1F0E;
+  --mid: #5C4033;
+  --muted: #9B7B6A;
+  --panel: #FFFFFF;
+  --border: rgba(92,64,51,0.12);
+  --shadow: 0 2px 24px rgba(26,18,8,0.08);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: 'Outfit', sans-serif;
+  font-weight: 400;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ──── NAV ──── */
+.nav {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--ink);
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+  border-bottom: 2px solid var(--ruby);
+}
+.nav-brand {
+  display: flex; align-items: center; gap: 10px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px; font-weight: 700;
+  color: var(--cream); letter-spacing: 0.5px;
+}
+.nav-flag { font-size: 20px; }
+.nav-tabs {
+  display: flex; gap: 4px;
+}
+.nav-tab {
+  padding: 6px 14px; border-radius: 6px;
+  font-size: 12px; font-weight: 500; letter-spacing: 0.5px;
+  color: rgba(253,248,240,0.6);
+  cursor: pointer; border: none; background: none;
+  transition: all 0.2s;
+}
+.nav-tab:hover { color: var(--cream); background: rgba(255,255,255,0.08); }
+.nav-tab.active { background: var(--ruby); color: #fff; }
+
+/* ──── HERO ──── */
+.hero {
+  background: linear-gradient(135deg, var(--ink) 0%, var(--ink2) 60%, #3D1A0A 100%);
+  padding: 56px 24px 48px;
+  text-align: center;
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 70% 80% at 50% 120%, rgba(212,168,71,0.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-flags { font-size: 32px; margin-bottom: 16px; letter-spacing: 8px; }
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(30px, 5vw, 52px); font-weight: 700;
+  color: #fff; line-height: 1.1; margin-bottom: 8px;
+}
+.hero h1 em { color: var(--gold-light); font-style: normal; }
+.hero-sub {
+  font-size: 14px; color: rgba(253,248,240,0.6);
+  max-width: 520px; margin: 0 auto 24px; line-height: 1.6;
+}
+.hero-pills {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  justify-content: center; margin-top: 8px;
+}
+.pill {
+  padding: 4px 12px; border-radius: 20px;
+  font-size: 11px; font-weight: 500; letter-spacing: 0.5px;
+  border: 1px solid;
+}
+.pill-red { border-color: var(--ruby-light); color: var(--ruby-light); background: rgba(192,57,43,0.12); }
+.pill-gold { border-color: var(--gold); color: var(--gold-light); background: rgba(212,168,71,0.12); }
+
+/* ──── MAIN ──── */
+.main { max-width: 900px; margin: 0 auto; padding: 32px 16px 80px; }
+.section { display: none; }
+.section.active { display: block; }
+
+/* ──── SECTION HEADER ──── */
+.sec-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px; font-weight: 700;
+  color: var(--ink); margin-bottom: 4px;
+}
+.sec-title span { color: var(--ruby); }
+.sec-desc { font-size: 13px; color: var(--muted); margin-bottom: 28px; line-height: 1.6; }
+.divider {
+  height: 2px; background: linear-gradient(to right, var(--ruby), transparent);
+  margin-bottom: 28px; border-radius: 2px;
+}
+
+/* ──── PROCESS STEPS ──── */
+.steps { display: flex; flex-direction: column; gap: 12px; position: relative; }
+.steps::before {
+  content: ''; position: absolute;
+  left: 27px; top: 28px; bottom: 28px;
+  width: 2px; background: linear-gradient(to bottom, var(--ruby), rgba(192,57,43,0.1));
+}
+.step {
+  display: flex; gap: 16px;
+  cursor: pointer;
+  animation: slideUp 0.4s ease both;
+}
+.step:nth-child(1){animation-delay:.05s}
+.step:nth-child(2){animation-delay:.1s}
+.step:nth-child(3){animation-delay:.15s}
+.step:nth-child(4){animation-delay:.2s}
+.step:nth-child(5){animation-delay:.25s}
+.step:nth-child(6){animation-delay:.3s}
+.step:nth-child(7){animation-delay:.35s}
+.step:nth-child(8){animation-delay:.4s}
+.step:nth-child(9){animation-delay:.45s}
+.step:nth-child(10){animation-delay:.5s}
+
+.step-bubble {
+  flex-shrink: 0; width: 56px;
+  display: flex; flex-direction: column; align-items: center;
+  z-index: 2;
+}
+.step-num {
+  width: 38px; height: 38px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700;
+  background: var(--cream); color: var(--ruby);
+  border: 2px solid var(--ruby);
+  transition: all 0.2s;
+  box-shadow: 0 2px 8px rgba(192,57,43,0.15);
+}
+.step.open .step-num { background: var(--ruby); color: #fff; }
+
+.step-card {
+  flex: 1; background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px; padding: 16px 20px;
+  box-shadow: var(--shadow);
+  transition: all 0.2s;
+}
+.step.open .step-card { border-color: var(--ruby); box-shadow: 0 4px 20px rgba(192,57,43,0.12); }
+.step-card:hover { box-shadow: 0 4px 16px rgba(26,18,8,0.1); }
+
+.step-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.step-label {
+  font-size: 10px; font-weight: 600; letter-spacing: 1.5px;
+  text-transform: uppercase; padding: 2px 8px; border-radius: 4px;
+}
+.lbl-myanmar { background: rgba(192,57,43,0.1); color: var(--ruby); }
+.lbl-uae { background: rgba(0,100,60,0.1); color: #006633; }
+.lbl-consulate { background: rgba(212,168,71,0.15); color: #8B6914; }
+.lbl-both { background: rgba(92,64,51,0.1); color: var(--mid); }
+
+.step-title { font-size: 15px; font-weight: 600; color: var(--ink); margin-top: 4px; }
+.step-summary { font-size: 12px; color: var(--muted); margin-top: 3px; }
+
+.chevron { font-size: 10px; color: var(--muted); transition: transform 0.2s; flex-shrink: 0; }
+.step.open .chevron { transform: rotate(180deg); }
+
+.step-detail {
+  display: none; margin-top: 16px; padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+.step.open .step-detail { display: block; }
+
+.detail-row {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px; margin-bottom: 12px;
+}
+.detail-box {
+  background: #FAF7F2; border-radius: 8px;
+  padding: 10px 13px; border: 1px solid rgba(92,64,51,0.08);
+}
+.detail-box .lbl { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 3px; }
+.detail-box .val { font-size: 13px; color: var(--ink); line-height: 1.45; }
+
+.doc-list { list-style: none; }
+.doc-list li {
+  display: flex; gap: 8px; align-items: flex-start;
+  font-size: 13px; color: var(--mid); padding: 4px 0;
+  border-bottom: 1px solid rgba(92,64,51,0.05);
+}
+.doc-list li:last-child { border-bottom: none; }
+.doc-list li::before { content: '→'; color: var(--ruby); flex-shrink: 0; margin-top: 1px; }
+
+.note { margin-top: 12px; padding: 10px 14px; border-radius: 8px; font-size: 12px; line-height: 1.6; }
+.note-warn { background: rgba(212,168,71,0.1); border: 1px solid rgba(212,168,71,0.3); color: #7A5C00; }
+.note-danger { background: rgba(192,57,43,0.06); border: 1px solid rgba(192,57,43,0.2); color: var(--ruby); }
+.note-ok { background: rgba(0,120,60,0.06); border: 1px solid rgba(0,120,60,0.2); color: #006633; }
+
+/* ──── SERVICE CARDS GRID ──── */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+}
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px; padding: 22px;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: all 0.25s;
+  animation: slideUp 0.4s ease both;
+}
+.card:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(26,18,8,0.1); border-color: rgba(192,57,43,0.25); }
+.card-icon { font-size: 28px; margin-bottom: 10px; }
+.card-title { font-size: 15px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+.card-sub { font-size: 12px; color: var(--muted); line-height: 1.5; }
+.card-fee {
+  margin-top: 12px; padding: 6px 10px;
+  background: #FAF7F2; border-radius: 6px;
+  font-size: 12px; font-weight: 600; color: var(--ruby);
+  display: inline-block;
+}
+.card-detail {
+  display: none; margin-top: 16px; padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+.card.open .card-detail { display: block; }
+
+/* ──── CHECKLIST TOOL ──── */
+.checklist-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 16px;
+}
+.progress-ring-wrap { display: flex; align-items: center; gap: 12px; }
+.progress-bar-wrap { flex: 1; height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
+.progress-bar-fill { height: 100%; background: var(--ruby); border-radius: 3px; transition: width 0.3s; }
+.progress-label { font-size: 12px; font-weight: 600; color: var(--ruby); white-space: nowrap; }
+
+.checklist-group { margin-bottom: 24px; }
+.group-title {
+  font-size: 11px; font-weight: 600; letter-spacing: 1.5px;
+  text-transform: uppercase; color: var(--muted);
+  margin-bottom: 10px; padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+.check-item {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 10px 0; border-bottom: 1px solid rgba(92,64,51,0.05);
+  cursor: pointer;
+}
+.check-item:last-child { border-bottom: none; }
+.check-box {
+  width: 20px; height: 20px; border-radius: 5px;
+  border: 2px solid var(--border); flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s; margin-top: 1px;
+  background: var(--panel);
+}
+.check-item.done .check-box { background: var(--ruby); border-color: var(--ruby); }
+.check-box::after { content: '✓'; color: #fff; font-size: 11px; font-weight: 700; opacity: 0; }
+.check-item.done .check-box::after { opacity: 1; }
+.check-text { font-size: 13px; color: var(--ink); line-height: 1.5; }
+.check-item.done .check-text { color: var(--muted); text-decoration: line-through; }
+.check-note { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+/* ──── CONTACT / INFO ──── */
+.info-block {
+  background: var(--panel); border: 1px solid var(--border);
+  border-radius: 14px; padding: 22px; margin-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+.info-block h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px; font-weight: 700; color: var(--ink); margin-bottom: 12px;
+}
+.info-row { display: flex; gap: 12px; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid rgba(92,64,51,0.05); }
+.info-row:last-child { border-bottom: none; }
+.info-icon { font-size: 16px; flex-shrink: 0; width: 24px; text-align: center; margin-top: 1px; }
+.info-content { font-size: 13px; color: var(--mid); line-height: 1.5; }
+.info-content strong { color: var(--ink); display: block; font-weight: 600; margin-bottom: 1px; }
+a.link-btn {
+  display: inline-block; margin-top: 8px;
+  padding: 6px 14px; border-radius: 6px;
+  background: var(--ruby); color: #fff;
+  font-size: 12px; font-weight: 600;
+  text-decoration: none; transition: background 0.2s;
+}
+a.link-btn:hover { background: var(--ruby-light); }
+
+/* ──── REMITTANCE TABLE ──── */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th {
+  background: var(--ink); color: var(--cream);
+  padding: 10px 14px; text-align: left;
+  font-weight: 500; font-size: 11px; letter-spacing: 0.5px;
+}
+td { padding: 10px 14px; border-bottom: 1px solid var(--border); }
+tr:hover td { background: #FAF7F2; }
+td:first-child { font-weight: 500; }
+
+/* ──── ALERTS BANNER ──── */
+.alert-banner {
+  background: linear-gradient(135deg, var(--ruby) 0%, #8B1A0A 100%);
+  color: #fff; border-radius: 12px; padding: 18px 22px;
+  margin-bottom: 24px; display: flex; gap: 14px; align-items: flex-start;
+}
+.alert-banner .icon { font-size: 20px; flex-shrink: 0; }
+.alert-banner h4 { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+.alert-banner p { font-size: 12px; opacity: 0.85; line-height: 1.5; }
+
+/* ──── ANIMATIONS ──── */
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ──── BOTTOM NAV (mobile) ──── */
+@media (max-width: 600px) {
+  .nav-tabs { gap: 2px; }
+  .nav-tab { padding: 5px 8px; font-size: 10px; }
+  .hero { padding: 40px 16px 36px; }
+  .hero-flags { font-size: 24px; }
+  .steps::before { left: 23px; }
+  .step-bubble { width: 48px; }
+  .step-num { width: 34px; height: 34px; font-size: 12px; }
+}
+
+/* Reset button for checklist */
+.reset-btn {
+  padding: 5px 12px; border-radius: 6px; border: 1px solid var(--border);
+  background: none; color: var(--muted); font-size: 11px; cursor: pointer;
+  font-family: 'Outfit', sans-serif;
+  transition: all 0.2s;
+}
+.reset-btn:hover { border-color: var(--ruby); color: var(--ruby); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-brand">
+    <span class="nav-flag">🇲🇲</span>
+    Myanmar UAE Guide
+  </div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showSection('process')">Process</button>
+    <button class="nav-tab" onclick="showSection('consulate')">Consulate</button>
+    <button class="nav-tab" onclick="showSection('checklist')">Checklist</button>
+    <button class="nav-tab" onclick="showSection('info')">Info</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-flags">🇲🇲 🤝 🇦🇪</div>
+  <h1>Myanmar Workers in<br><em>United Arab Emirates</em></h1>
+  <p class="hero-sub">Complete official guide for Myanmar nationals working in UAE — from OWIC registration in Myanmar to UAE residence visa and consular services in Dubai.</p>
+  <div class="hero-pills">
+    <span class="pill pill-red">1999 Overseas Employment Law</span>
+    <span class="pill pill-gold">Updated March 2025</span>
+    <span class="pill pill-red">Dubai Consulate Verified</span>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- ══════════════════════════════════════════
+       SECTION 1: FULL PROCESS
+  ══════════════════════════════════════════ -->
+  <div class="section active" id="section-process">
+    <div class="sec-title">End-to-End <span>Process</span></div>
+    <p class="sec-desc">Follow these steps in order — from applying in Myanmar to becoming legally employed in UAE. Click each step for full document details.</p>
+    <div class="divider"></div>
+
+    <div class="alert-banner">
+      <span class="icon">⚠️</span>
+      <div>
+        <h4>2025 Update — New Online Permission Required</h4>
+        <p>As of March 20, 2025, workers must now apply online for Ministry of Labour permission AFTER obtaining PJ and OWIC. Submit at least 5 days before travel. Do NOT buy air tickets until approval is confirmed on the Safe Migration Telegram Channel.</p>
+      </div>
+    </div>
+
+    <div class="steps">
+
+      <!-- STEP 1 -->
+      <div class="step" onclick="toggleStep(this)">
+        <div class="step-bubble"><div class="step-num">1</div></div>
+        <div class="step-card">
+          <div class="step-top">
+            <div>
+              <span class="step-label lbl-myanmar">Myanmar — Before Travel</span>
+              <div class="step-title">Get a Passport for Job (PJ)</div>
+              <div class="step-summary">Special travel document required for all overseas workers</div>
+            </div>
+            <span class="chevron">▼</span>
+          </div>
+          <div class="step-detail">
+            <div class="detail-row">
+              <div class="detail-box"><div class="lbl">Issued By</div><div class="val">Dept. of Immigration & Population</div></div>
+              <div class="detail-box"><div class="lbl">Processing Time</div><div class="val">Varies by township office</div></div>
+            </div>
+            <p style="font-size:13px;color:var(--mid);margin-bottom:8px;font-weight:500;">Documents Required:</p>
+            <ul class="doc-list">
+              <li>National Registration Card (NRC)</li>
+              <li>Completed PJ application form</li>
+              <li>Household registration list (သန်းခေါင်စာရင်း)</li>
+              <li>2 passport photos (35×45mm, white background)</li>
+            </ul>
+            <div class="note note-warn">📌 PJ holders can convert to a regular passport (PV→PJ change) by submitting proof of employment and 3 months' salary confirmation from employer.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="step" onclick="toggleStep(this)">
+        <div class="step-bubble"><div class="step-num">2</div></div>
+        <div class="step-card">
+          <div class="step-top">
+            <div>
+              <span class="step-label lbl-myanmar">Myanmar — Before Travel</span>
+              <div class="step-title">Register with Directorate of Labour</div>
+              <div class="step-summary">Mandatory registration for all overseas job seekers (except seafarers & govt servants)</div>
+            </div>
+            <span class="chevron">▼</span>
+          </div>
+          <div class="step-detail">
+            <div class="detail-row">
+              <div class="detail-box"><div class="lbl">Authority</div><div class="val">Directorate of Labour, Ministry of Labour</div></div>
+              <div class="detail-box"><div class="lbl">Exemptions</div><div class="val">Seafarers; Government-assigned staff</div></div>
+            </div>
+            <div class="note note-ok">✓ This registration protects your rights under Myanmar law and enables official assistance if needed abroad.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="step" onclick="toggleStep(this)">
+        <div class="step-bubble"><div class="step-num">3</div></div>
+        <div class="step-card">
+          <div class="step-top">
+            <div>
+              <span class="step-label lbl-myanmar">Myanmar — Before Travel</span>
+              <div class="step-title">Obtain OWIC (Overseas Worker ID Card)</div>
+              <div class="step-summary">Mandatory ID card for all overseas workers — strictly enforced since 2021, updated 2025</div>
+            </div>
+            <span class="chevron">▼</span>
+          </div>
+          <div class="step-detail">
+            <div class="detail-row">
+              <div class="detail-box"><div class="lbl">Issued By</div><div class="val">Ministry of Labour (OWIC Card Centers)</div></div>
+              <div class="detail-box"><div class="lbl">Validity</div><div class="val">5 years (reusable on return if within 5 yrs)</div></div>
+              <div class="detail-box"><div class="lbl">Priority Given To</div><div class="val">Workers with approved permits; skilled independent workers</div></div>
+              <div class="detail-box"><div class="lbl">Based On</div><div class="val">Demand letters from destination employer</div></div>
+            </div>
+            <div class="note note-warn">⚠️ OWIC was suspended Feb 14 – March 20, 2025. It has resumed with stricter requirements. Get OWIC BEFORE buying air tickets.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 4 -->
+      <div class="step" onclick="toggleStep(this)">
+        <div class="step-bubble"><div class="step-num">4</div></div>
+        <div class="step-card">
+          <div class="step-top">
+            <div>
+              <span class="step-label lbl-myanmar">Myanmar — Before Travel</span>
+              <div class="step-title">Apply Online for Travel Permission (NEW 2025)</div>
+              <div class="step-summary">New mandatory step — submit minimum 5 days before departure</div>
+            </div>
+            <span class="chevron">▼</span>
+          </div>
+          <div class="step-detail">
+            <div class="detail-row">
+              <div class="detail-box"><div class="lbl">How to Submit</div><div class="val">Online — via designated country email or agency portal</div></div>
+              <div class="detail-box"><div class="lbl">Individual Workers</div><div class="val">Email: overseaspermission@mol.gov.mm (5+ days in advance)</div></div>
+            </div>
+            <p style="font-size:13px;color:var(--mid);margin-bottom:8px;font-weight:500;">Submit these documents:</p>
+            <ul class="doc-list">
+              <li>Application letter</li>
+              <li>Passport (PJ) copy</li>
+              <li>Valid OWIC details</li>
+              <li>If on leave: valid UAE work permit + employer permission</li>
+            </ul>
+            <div class="note note-danger">🚫 Agencies must submit via the designated country-specific email. Do NOT travel before approval appears on the Safe Migration Telegram Channel.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 5 -->
+      <div class="step" onclick="toggleStep(this)">
+        <div class="step-bubble"><div class="step-num">5</div></div>
+        <div class="step-card">
+          <div class="step-top">
+            <div>
+              <span class="step-label lbl-myanmar">Myanmar — Before Travel</span>
+              <div class="step-title">Sign Official Employment Contract</div>
+              <div class="step-summary">Ministry-prescribed contract template must be signed before departure</div>
+            </div>
+            <span class="chevron">▼</span>
+          </div>
+          <div class="step-detail">
+            <div class="detail-row">
+              <div class="detail-box"><div class="lbl">Template</div><div class="val">Ministry Notification 1/2015 (revised 2017)</div></div>
+              <div class="detail-box"><div class="lbl">Duration</div><div class="val">Up to 2 years per term (renewable)</div></div>
+            </div>
+            <div class="note note-warn">📄 The contract must state salary, job title, hours, and accommodation. Keep a copy — you may need it for OWIC renewal and UAE residency.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 6 -->
+      <div class="step" onclick="toggleStep(this)">
+        <div class="step-bubble"><div class="step-num">6</div></div>
+        <div class="step-card">
+          <div class="step-top">
+            <div>
+              <span class="step-label lbl-uae">UAE — Employer Action</span>
+              <div class="step-title">Employer Applies for UAE Work Permit (MoHRE)</div>
+              <div class="step-summary">Your UAE employer applies on your behalf via the MoHRE portal</div>
+            </div>
+            <span class="chevron">▼</span>
+          </div>
+          <div class="step-detail">
+            <div class="detail-row">
+              <div class="detail-box"><div class="lbl">Portal</div><div class="val">mohre.gov.ae — employer login</div></div>
+              <div class="detail-box"><div class="lbl">Processing Time</div><div class="val">3–10 business days</div></div>
+              <div class="detail-box"><div class="lbl">Skill Categories</div><div class="val">Level 1 (degree) · Level 2 (diploma) · Level 3 (vocational) · Levels 4–5 (with justification)</div></div>
+            </div>
+            <ul class="doc-list">
+              <li>Employer's valid trade license</li>
+              <li>Signed employment contract</li>
+              <li>Your passport copy and educational certificates</li>
+              <li>Job offer letter</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 7 -->
+      <div class="step" onclick="toggleStep(this)">
+        <div class="step-bubble"><div class="step-num">7</div></div>
+        <div class="step-card">
+          <div class="step-top">
+            <div>
+              <span class="step-label lbl-uae">UAE — Employer Action</span>
+              <div class="step-title">Receive UAE Entry Permit & Fly to UAE</div>
+              <div class="step-summary">Entry permit sent online — you must arrive within the specified window</div>
+            </div>
+            <span class="chevron">▼</span>
+          </div>
+          <div class="step-detail">
+            <div class="detail-row">
+              <div class="detail-box"><div class="lbl">Entry Permit Processing</div><div class="val">2–5 working days after work permit approval</div></div>
+              <div class="detail-box"><div class="lbl">Travel Via</div><div class="val">International airports or land borders only</div></div>
+            </div>
+            <div class="note note-ok">✓ Carry all documents: PJ passport, OWIC, employment contract, Ministry approval confirmation, and entry permit printout.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 8 -->
+      <div class="step" onclick="toggleStep(this)">
+        <div class="step-bubble"><div class="step-num">8</div></div>
+        <div class="step-card">
+          <div class="step-top">
+            <div>
+              <span class="step-label lbl-uae">UAE — On Arrival</span>
+              <div class="step-title">Medical Test & Emirates ID Biometrics</div>
+              <div class="step-summary">Mandatory health screening within UAE — arranged by employer</div>
+            </div>
+            <span class="chevron">▼</span>
+          </div>
+          <div class="step-detail">
+            <div class="detail-row">
+              <div class="detail-box"><div class="lbl">Where</div><div class="val">Approved government health centers or authorized private hospitals</div></div>
+              <div class="detail-box"><div class="lbl">Time</div><div class="val">2–7 days</div></div>
+            </div>
+            <ul class="doc-list">
+              <li>Blood test (communicable disease screening)</li>
+              <li>Chest X-ray</li>
+              <li>Biometric registration (fingerprints, photo)</li>
+            </ul>
+            <div class="note note-warn">📌 Medical clearance is required before residence visa and Emirates ID can be issued.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 9 -->
+      <div class="step" onclick="toggleStep(this)">
+        <div class="step-bubble"><div class="step-num">9</div></div>
+        <div class="step-card">
+          <div class="step-top">
+            <div>
+              <span class="step-label lbl-uae">UAE — Residency</span>
+              <div class="step-title">UAE Residence Visa Stamped in Passport</div>
+              <div class="step-summary">Employer applies for residence visa after medical clearance</div>
+            </div>
+            <span class="chevron">▼</span>
+          </div>
+          <div class="step-detail">
+            <div class="detail-row">
+              <div class="detail-box"><div class="lbl">Authority</div><div class="val">GDRFA (General Directorate of Residency & Foreigners Affairs)</div></div>
+              <div class="detail-box"><div class="lbl">Visa Stamping Time</div><div class="val">3–7 working days</div></div>
+              <div class="detail-box"><div class="lbl">Total Process (Steps 6–9)</div><div class="val">Approx. 2–4 weeks if documents are correct</div></div>
+            </div>
+            <div class="note note-ok">✓ Once stamped, you are legally resident in UAE. Keep passport with visa stamp safe at all times.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 10 -->
+      <div class="step" onclick="toggleStep(this)">
+        <div class="step-bubble"><div class="step-num">10</div></div>
+        <div class="step-card">
+          <div class="step-top">
+            <div>
+              <span class="step-label lbl-both">Ongoing Obligation</span>
+              <div class="step-title">Monthly Remittance Requirement (25%)</div>
+              <div class="step-summary">Myanmar law requires sending 25% of salary home through official channels</div>
+            </div>
+            <span class="chevron">▼</span>
+          </div>
+          <div class="step-detail">
+            <div class="detail-row">
+              <div class="detail-box"><div class="lbl">Required Amount</div><div class="val">25% of monthly wage (or quarterly)</div></div>
+              <div class="detail-box"><div class="lbl">Allowed Channels</div><div class="val">Official banking, licensed RBL services, international systems linked to banks</div></div>
+              <div class="detail-box"><div class="lbl">Tax on Earnings</div><div class="val">2% income tax to Myanmar government</div></div>
+            </div>
+            <div class="note note-danger">🚫 Hundi (informal) transfers are ILLEGAL and will result in OWIC ban, passport renewal denial, and departure blacklisting. Keep all transfer receipts.</div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /steps -->
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       SECTION 2: CONSULATE SERVICES (DUBAI)
+  ══════════════════════════════════════════ -->
+  <div class="section" id="section-consulate">
+    <div class="sec-title">Dubai <span>Consulate Services</span></div>
+    <p class="sec-desc">Myanmar Consulate General in Dubai (Office 2203 & 2204, Mazaya Business Avenue BB-2). Open Mon–Fri, 10:00–15:30. Click each service for full requirements.</p>
+    <div class="divider"></div>
+
+    <div class="cards-grid">
+
+      <!-- Passport Renewal -->
+      <div class="card" onclick="toggleCard(this)">
+        <div class="card-icon">🛂</div>
+        <div class="card-title">Passport Renewal</div>
+        <div class="card-sub">Renew your Myanmar passport while in UAE</div>
+        <div class="card-fee">AED 135</div>
+        <div class="card-detail">
+          <ul class="doc-list">
+            <li>Personal application letter</li>
+            <li>Bio-data form (CV form)</li>
+            <li>2 photos (35×45mm, 600 DPI, white background, face 80% of frame)</li>
+            <li>Fingerprints & signature at consulate</li>
+            <li>Original passport (min. 6 months validity remaining)</li>
+            <li>Copy of UAE residence ID (Iqama/Emirates ID)</li>
+            <li>NRC card copy</li>
+            <li>Household registration (သန်းခေါင်စာရင်း) copy</li>
+          </ul>
+          <div class="note note-warn">⏱ In-person: ~7 working days. By courier: ~14 working days. Expired over 6 months → needs Myanmar authority approval (takes longer). Expired &gt;1 year remaining: AED 110 penalty.</div>
+          <div class="note note-ok">PJ → Regular passport change: Attach employer letter with salary confirmation for last 3 months.</div>
+        </div>
+      </div>
+
+      <!-- Lost/Damaged Passport -->
+      <div class="card" onclick="toggleCard(this)">
+        <div class="card-icon">📛</div>
+        <div class="card-title">Lost / Damaged Passport</div>
+        <div class="card-sub">Replace your passport if lost or damaged in UAE</div>
+        <div class="card-fee">AED 535 (AED 400 penalty + AED 135 book)</div>
+        <div class="card-detail">
+          <ul class="doc-list">
+            <li>Application letter explaining circumstances</li>
+            <li>Bio-data form</li>
+            <li>2 passport photos</li>
+            <li>Copy of lost/damaged passport</li>
+            <li>UAE residence permit copy</li>
+            <li>NRC card copy</li>
+            <li>Household registration copy</li>
+            <li>Police report (lost passport)</li>
+            <li>Company letter confirming employment</li>
+          </ul>
+          <div class="note note-danger">⚠️ Lost passport replacement requires submission to Myanmar Passport Issuance Authority. Allow extra time.</div>
+        </div>
+      </div>
+
+      <!-- Newborn Passport -->
+      <div class="card" onclick="toggleCard(this)">
+        <div class="card-icon">👶</div>
+        <div class="card-title">Newborn Passport</div>
+        <div class="card-sub">First passport for children born to Myanmar nationals in UAE</div>
+        <div class="card-fee">AED 535</div>
+        <div class="card-detail">
+          <ul class="doc-list">
+            <li>Application letter from parent</li>
+            <li>Child's bio-data form + photo + fingerprints</li>
+            <li>Color copy of UAE-issued birth certificate (with foreign ministry attestation)</li>
+            <li>Both parents' NRC cards & passports (color copies)</li>
+            <li>Parents' marriage certificate copy</li>
+            <li>Household registration copy</li>
+          </ul>
+          <div class="note note-warn">📌 Approval from Myanmar Passport Issuance Authority needed — takes several months. For urgent travel, child can be added to mother's passport temporarily.</div>
+          <div class="note note-danger">If child's father is a foreigner, attach a letter from father's embassy confirming no objection.</div>
+        </div>
+      </div>
+
+      <!-- Notary Services -->
+      <div class="card" onclick="toggleCard(this)">
+        <div class="card-icon">📋</div>
+        <div class="card-title">Notary (Notarization)</div>
+        <div class="card-sub">Degree, birth, marriage certificates & power of attorney</div>
+        <div class="card-fee">AED 80</div>
+        <div class="card-detail">
+          <div style="font-size:12px;font-weight:600;color:var(--mid);margin-bottom:8px;">Types Available:</div>
+          <ul class="doc-list">
+            <li><strong>Degree Certificate Notary:</strong> Degree copy + Myanmar/UAE Foreign Ministry attestation (within 6 months)</li>
+            <li><strong>Birth Certificate Notary:</strong> Birth certificate (original notarized, with ministry attestation)</li>
+            <li><strong>Marriage Certificate Notary:</strong> Marriage certificate (original) + both spouses' passports & NRC copies</li>
+            <li><strong>Power of Attorney (GP/SP):</strong> Grantor must sign in front of consulate officer; recipient info required</li>
+          </ul>
+          <div class="note note-warn">📌 All documents must have Myanmar or UAE Ministry of Foreign Affairs attestation and be valid within 6 months.</div>
+        </div>
+      </div>
+
+      <!-- Certificate of Identity -->
+      <div class="card" onclick="toggleCard(this)">
+        <div class="card-icon">🪪</div>
+        <div class="card-title">Certificate of Identity (C of I)</div>
+        <div class="card-sub">Emergency travel document if passport is lost and visa is still valid</div>
+        <div class="card-fee">AED 200</div>
+        <div class="card-detail">
+          <ul class="doc-list">
+            <li>Application letter (explain reason)</li>
+            <li>2 passport photos</li>
+            <li>Copy of lost/damaged passport</li>
+            <li>Copy of UAE visa page (must still be valid)</li>
+            <li>NRC card copy</li>
+            <li>Household registration copy</li>
+            <li>Police report + employer letter</li>
+          </ul>
+          <div class="note note-danger">⚠️ Traveling on C of I may result in entry bans of up to 5 years in some countries. Use only as a last resort. Passport and visa must both still be valid for same-day issuance.</div>
+        </div>
+      </div>
+
+      <!-- Myanmar Visa Types -->
+      <div class="card" onclick="toggleCard(this)">
+        <div class="card-icon">✈️</div>
+        <div class="card-title">Myanmar Visa (for Travel Back)</div>
+        <div class="card-sub">Visas issued by Myanmar Consulate Dubai for visiting Myanmar</div>
+        <div class="card-fee">AED 150 – AED 2,250</div>
+        <div class="card-detail">
+          <div class="table-wrap">
+            <table>
+              <tr><th>Type</th><th>Fee</th><th>Duration</th></tr>
+              <tr><td>Tourist (Single)</td><td>AED 150</td><td>28 days (not extendable)</td></tr>
+              <tr><td>Business (Single)</td><td>AED 190</td><td>70 days</td></tr>
+              <tr><td>Business (3M/6M/12M)</td><td>AED 750/1,500/2,250</td><td>Multiple entry</td></tr>
+              <tr><td>Social (Single)</td><td>AED 190</td><td>70 days</td></tr>
+              <tr><td>Social (3M/6M/12M)</td><td>AED 565/1,125/1,685</td><td>Multiple entry</td></tr>
+              <tr><td>Education</td><td>AED 190 / AED 605</td><td>90 days / 1 year</td></tr>
+              <tr><td>Crew (Single)</td><td>AED 190</td><td>90 days</td></tr>
+            </table>
+          </div>
+          <div class="note note-warn">⏱ Visa processing takes at least 14 working days. Apply online at evisa.moip.gov.mm first if possible.</div>
+        </div>
+      </div>
+
+    </div><!-- /cards-grid -->
+
+    <div style="margin-top:24px;" class="info-block">
+      <h3>📍 Consulate Contact</h3>
+      <div class="info-row"><span class="info-icon">🏢</span><div class="info-content"><strong>Address</strong>Office 2203 & 2204, Mazaya Business Avenue BB-2, First Al Khail Street, Al Thanyah Fifth, Dubai, UAE. P.O. Box 337619</div></div>
+      <div class="info-row"><span class="info-icon">📞</span><div class="info-content"><strong>Phone</strong>+971 4 285 9933 &nbsp;|&nbsp; +971 4 286 0140</div></div>
+      <div class="info-row"><span class="info-icon">✉️</span><div class="info-content"><strong>Email</strong>myanmarcgdubai2023@gmail.com</div></div>
+      <div class="info-row"><span class="info-icon">🕐</span><div class="info-content"><strong>Hours</strong>Monday–Friday &nbsp;|&nbsp; 10:00 AM – 3:30 PM<br>Courier pickup: Wed–Thu, 2:00–3:30 PM only</div></div>
+      <div class="info-row"><span class="info-icon">🌐</span><div class="info-content"><strong>Website</strong><a href="https://mcgdubai.org" target="_blank" class="link-btn">mcgdubai.org</a></div></div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       SECTION 3: INTERACTIVE CHECKLIST
+  ══════════════════════════════════════════ -->
+  <div class="section" id="section-checklist">
+    <div class="sec-title">Your <span>Checklist</span></div>
+    <p class="sec-desc">Track your progress through the full process. Tap each item to mark it complete.</p>
+    <div class="divider"></div>
+
+    <div class="checklist-header">
+      <div class="progress-ring-wrap" style="flex:1;gap:12px;display:flex;align-items:center;">
+        <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressFill" style="width:0%"></div></div>
+        <span class="progress-label" id="progressLabel">0 / 18</span>
+      </div>
+      <button class="reset-btn" onclick="resetChecklist()">Reset</button>
+    </div>
+
+    <div class="checklist-group">
+      <div class="group-title">Phase 1 — Myanmar Preparation</div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div><div class="check-text">Obtain Passport for Job (PJ)</div><div class="check-note">From Dept. of Immigration & Population</div></div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div><div class="check-text">Register with Directorate of Labour</div><div class="check-note">Ministry of Labour, Myanmar</div></div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div><div class="check-text">Obtain OWIC (Overseas Worker ID Card)</div><div class="check-note">Must have demand letter from UAE employer</div></div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div><div class="check-text">Apply online for Travel Permission (Ministry of Labour)</div><div class="check-note">At least 5 days before departure — New 2025 requirement</div></div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div><div class="check-text">Approval confirmed on Safe Migration Telegram Channel</div><div class="check-note">Do NOT buy tickets before this</div></div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div><div class="check-text">Sign official employment contract with UAE employer</div><div class="check-note">Ministry-prescribed template, Ministry Notification 1/2015</div></div></div>
+    </div>
+
+    <div class="checklist-group">
+      <div class="group-title">Phase 2 — UAE Entry Process (Employer Actions)</div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div><div class="check-text">Employer applies for UAE Work Permit via MoHRE</div><div class="check-note">3–10 business days processing</div></div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div><div class="check-text">Work Permit approved — receive confirmation</div></div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div><div class="check-text">Receive UAE Entry Permit</div><div class="check-note">2–5 working days after work permit</div></div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div><div class="check-text">Book and confirm flights to UAE</div></div></div>
+    </div>
+
+    <div class="checklist-group">
+      <div class="group-title">Phase 3 — In UAE (On Arrival)</div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div><div class="check-text">Complete medical test (blood & chest X-ray)</div><div class="check-note">Employer arranges — 2–7 days</div></div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div><div class="check-text">Complete Emirates ID biometrics (fingerprints & photo)</div></div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div><div class="check-text">Receive medical clearance</div></div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div><div class="check-text">UAE Residence Visa stamped in passport (GDRFA)</div><div class="check-note">3–7 working days</div></div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div><div class="check-text">Receive Emirates ID card</div></div></div>
+    </div>
+
+    <div class="checklist-group">
+      <div class="group-title">Phase 4 — Ongoing Obligations</div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div><div class="check-text">Send 25% of monthly salary via official banking/RBL</div><div class="check-note">Keep all transfer receipts — report to agency monthly</div></div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div><div class="check-text">Pay 2% income tax to Myanmar government</div></div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div><div class="check-text">Renew OWIC and Passport before expiry</div><div class="check-note">At Dubai Consulate or upon return to Myanmar</div></div></div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       SECTION 4: INFORMATION & RESOURCES
+  ══════════════════════════════════════════ -->
+  <div class="section" id="section-info">
+    <div class="sec-title">Important <span>Information</span></div>
+    <p class="sec-desc">Key contacts, warnings, and resources for Myanmar workers in UAE.</p>
+    <div class="divider"></div>
+
+    <div class="alert-banner">
+      <span class="icon">🚨</span>
+      <div>
+        <h4>OWIC Warning — Avoid Fake Cards</h4>
+        <p>The NUG (declared a terrorist organization by Myanmar) has issued fake "OERC" cards. Possessing one will result in passport cancellation, citizenship revocation, and entry ban. Only accept OWIC from the official Myanmar Ministry of Labour.</p>
+      </div>
+    </div>
+
+    <div class="info-block">
+      <h3>🏛 Myanmar Consulate General — Dubai</h3>
+      <div class="info-row"><span class="info-icon">🏢</span><div class="info-content"><strong>Address</strong>Office 2203 & 2204, Mazaya Business Avenue BB-2, First Al Khail Street, Al Thanyah Fifth, Dubai, UAE</div></div>
+      <div class="info-row"><span class="info-icon">📞</span><div class="info-content"><strong>Phone</strong>+971 4 285 9933 &nbsp;/&nbsp; +971 4 286 0140</div></div>
+      <div class="info-row"><span class="info-icon">✉️</span><div class="info-content"><strong>Email</strong>myanmarcgdubai2023@gmail.com</div></div>
+      <div class="info-row"><span class="info-icon">🕐</span><div class="info-content"><strong>Office Hours</strong>Monday–Friday, 10:00 AM – 3:30 PM<br>Courier pick-up: Wednesday–Thursday, 2:00–3:30 PM</div></div>
+      <a href="https://mcgdubai.org" target="_blank" class="link-btn">Visit Official Website</a>
+    </div>
+
+    <div class="info-block">
+      <h3>🇦🇪 UAE Government Portals</h3>
+      <div class="info-row"><span class="info-icon">👔</span><div class="info-content"><strong>Ministry of Human Resources & Emiratisation (MoHRE)</strong>Work permits, labor contracts, worker rights<br><a href="https://mohre.gov.ae" target="_blank" class="link-btn">mohre.gov.ae</a></div></div>
+      <div class="info-row"><span class="info-icon">🆔</span><div class="info-content"><strong>GDRFA — Residency & Foreigners Affairs</strong>Residence visa, Emirates ID, status checks<br><a href="https://gdrfa.gov.ae" target="_blank" class="link-btn">gdrfa.gov.ae</a></div></div>
+      <div class="info-row"><span class="info-icon">🌐</span><div class="info-content"><strong>UAE Government Services</strong>All official UAE government services in one place<br><a href="https://u.ae" target="_blank" class="link-btn">u.ae</a></div></div>
+    </div>
+
+    <div class="info-block">
+      <h3>🇲🇲 Myanmar Government Portals</h3>
+      <div class="info-row"><span class="info-icon">👷</span><div class="info-content"><strong>Ministry of Labour</strong>OWIC, overseas employment, agencies, Notification 108/2024<br><a href="https://myanmar.gov.mm/labour-employment1" target="_blank" class="link-btn">myanmar.gov.mm</a></div></div>
+      <div class="info-row"><span class="info-icon">📰</span><div class="info-content"><strong>Ministry of Information</strong>Official announcements, law updates, news<br><a href="https://www.moi.gov.mm/moi:eng" target="_blank" class="link-btn">moi.gov.mm</a></div></div>
+      <div class="info-row"><span class="info-icon">🛂</span><div class="info-content"><strong>Myanmar e-Visa Portal</strong>Apply for Myanmar visa online<br><a href="https://evisa.moip.gov.mm" target="_blank" class="link-btn">evisa.moip.gov.mm</a></div></div>
+    </div>
+
+    <div class="info-block">
+      <h3>⚖️ Legal Reminders for Workers in UAE</h3>
+      <div class="info-row"><span class="info-icon">💰</span><div class="info-content"><strong>Remittance Obligation</strong>Send at least 25% of wages monthly via official bank transfers or licensed RBL. Failure = OWIC ban and blacklisting.</div></div>
+      <div class="info-row"><span class="info-icon">📝</span><div class="info-content"><strong>Contract Rights</strong>Your employer cannot change your salary or job title without your consent. UAE labor law protects you.</div></div>
+      <div class="info-row"><span class="info-icon">🔒</span><div class="info-content"><strong>Passport Confiscation</strong>It is ILLEGAL for an employer to confiscate your passport in UAE. Report violations to MoHRE.</div></div>
+      <div class="info-row"><span class="info-icon">📱</span><div class="info-content"><strong>Safe Migration Channel</strong>Follow the official Safe Migration Telegram Channel for approved departure lists and important updates.</div></div>
+      <div class="info-row"><span class="info-icon">🆘</span><div class="info-content"><strong>UAE Workers' Helpline</strong>MoHRE helpline: 800 60 (free, 24/7) — for labor disputes, unpaid wages, or rights violations.</div></div>
+    </div>
+
+    <div style="text-align:center;margin-top:32px;font-size:11px;color:var(--muted);line-height:1.7;">
+      Based on Myanmar's Overseas Employment Law (No. 3/99), Ministry of Labour Notification 108/2024,<br>
+      OWIC requirements (updated March 2025), and Myanmar Consulate General Dubai (mcgdubai.org).<br><br>
+      <em>This guide is for informational purposes only. Always verify with the Myanmar Ministry of Labour and Myanmar Consulate General Dubai for the most current requirements.</em>
+    </div>
+  </div>
+
+</div><!-- /main -->
+
+<script>
+// Section switching
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('section-' + id).classList.add('active');
+  event.target.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Process steps toggle
+function toggleStep(el) {
+  const isOpen = el.classList.contains('open');
+  document.querySelectorAll('.step.open').forEach(s => s.classList.remove('open'));
+  if (!isOpen) {
+    el.classList.add('open');
+    setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 60);
+  }
+}
+
+// Service card toggle
+function toggleCard(el) {
+  const isOpen = el.classList.contains('open');
+  document.querySelectorAll('.card.open').forEach(c => c.classList.remove('open'));
+  if (!isOpen) {
+    el.classList.add('open');
+    setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 60);
+  }
+}
+
+// Checklist
+const TOTAL = 18;
+function toggleCheck(el) {
+  el.classList.toggle('done');
+  updateProgress();
+}
+function updateProgress() {
+  const done = document.querySelectorAll('.check-item.done').length;
+  const pct = Math.round(done / TOTAL * 100);
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = done + ' / ' + TOTAL;
+}
+function resetChecklist() {
+  document.querySelectorAll('.check-item.done').forEach(el => el.classList.remove('done'));
+  updateProgress();
+}
+</script>
+</body>
+</html>
